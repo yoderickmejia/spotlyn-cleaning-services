@@ -1,0 +1,36 @@
+{
+  "buildPath": "code",
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "rgba(74,70,40,0.5)",
+        "createdAt": "2026-10-09T15:05:37.113Z"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(60,66,42,0.55)",
+        "createdAt": "2026-10-09T15:05:37.183Z"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(70,60,40,0.55)",
+        "createdAt": "2026-10-09T15:05:37.251Z"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(0,0,0,0.55)",
+        "createdAt": "2026-10-09T16:12:34.246Z"
+      }
+    ]
+  }
+}

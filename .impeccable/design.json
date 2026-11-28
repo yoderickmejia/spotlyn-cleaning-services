@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-09T00:00:00Z",
+  "title": "Design System: Spotlyn Cleaning Services",
+  "extensions": {
+    "colorMeta": {
+      "teal-800": { "role": "primary", "displayName": "Brand Deep Teal", "canonical": "#0f4c5c", "tonalRamp": ["#06262e", "#0a3843", "#0f4c5c", "#155e71", "#1c7488", "#2a8ca3", "#6bb0c0", "#bfe0e7"] },
+      "teal-900": { "role": "primary", "displayName": "Teal Ground", "canonical": "#0a3843", "tonalRamp": ["#041f26", "#06262e", "#0a3843", "#0f4c5c", "#155e71", "#1c7488", "#4fa0b4", "#b3d8e0"] },
+      "spot-500": { "role": "secondary", "displayName": "Spot Turquoise", "canonical": "#22b8a7", "tonalRamp": ["#0d4b45", "#116359", "#159a8c", "#1aa89a", "#22b8a7", "#4fcabb", "#94ddd5", "#e3f6f3"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#fbfefd", "tonalRamp": ["#0b2f38", "#3a5a63", "#566d74", "#aec7cb", "#dbe4e7", "#f2fbfa", "#f8fdfc", "#fbfefd"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0b2f38", "tonalRamp": ["#051a20", "#0b2f38", "#1a434d", "#3a5a63", "#566d74", "#88a2a9", "#aec7cb", "#dbe4e7"] },
+      "mist-300": { "role": "neutral", "displayName": "Mist", "canonical": "#aec7cb", "tonalRamp": ["#3a5a63", "#566d74", "#7f9ba1", "#aec7cb", "#c5d6da", "#dbe4e7", "#ecf2f3", "#f8fbfb"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The single hero H1 only. Bricolage Grotesque 800, clamp(2.6rem,7vw,4.6rem)." },
+      "headline": { "displayName": "Headline", "purpose": "Section H2s, always delivered through the wipe reveal." },
+      "title": { "displayName": "Title", "purpose": "Card and step titles in display font." },
+      "body": { "displayName": "Body", "purpose": "Section intros and supporting copy. Hanken Grotesk 400, line-height 1.6." },
+      "label": { "displayName": "Label", "purpose": "Field labels, nav links, trust-pin and chip text." }
+    },
+    "shadows": [
+      { "name": "enamel-pin", "value": "inset 0 1px 0 color-mix(in srgb, white 55%, transparent), 0 1px 0 color-mix(in srgb, #06262e 18%, transparent), 0 10px 24px -14px color-mix(in srgb, #06262e 60%, transparent)", "purpose": "The .pin enamel-badge stack: trust chips, service marks, the hero handle. Reads as a physical object; present at rest." },
+      { "name": "button-lift", "value": "0 14px 30px -12px rgba(15,76,92,0.7)", "purpose": "The turquoise primary CTA sits slightly proud; pairs with translateY(-2px) on hover." },
+      { "name": "featured-surface", "value": "0 40px 80px -48px rgba(15,76,92,0.7)", "purpose": "Long soft teal-tinted shadow grounding the wide featured card and hero aperture." },
+      { "name": "card-hover", "value": "0 30px 60px -34px rgba(15,76,92,0.55)", "purpose": "Revealed only on service-card hover; cards are flat at rest." },
+      { "name": "header-scrolled", "value": "0 1px 0 rgba(15,76,92,0.08), 0 12px 28px -22px rgba(15,76,92,0.5)", "purpose": "Sticky header hairline + shadow once scrolled past 8px, with backdrop-blur." }
+    ],
+    "motion": [
+      { "name": "ease-wipe", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "purpose": "The signature squeegee/wipe easing — hero demo, intro cloth sweep and panel clip, and the 'wipe' heading reveal (clip-path inset 100%→0)." },
+      { "name": "ease-rise", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "The soft 'up' reveal for cards and list items (opacity + 24px rise, 0.6s)." },
+      { "name": "ease-state", "value": "ease-out 200ms", "purpose": "Default transition for button and interactive state changes." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Intro collapses to a fade; hero comparator settles static; scroll reveals render in place; smooth scroll disabled." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single live action — every quote CTA. Turquoise fill, deep-teal ink, lifts on hover.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#quote\">Get a free quote<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 3.5rem; padding: 0 1.75rem; border-radius: 9999px; background: #22b8a7; color: #06262e; font-family: var(--font-hanken), 'Segoe UI', system-ui, sans-serif; font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; text-decoration: none; box-shadow: 0 14px 30px -12px rgba(15,76,92,0.7); transition: all 0.2s ease-out; } .ds-btn-primary:hover { background: #4fcabb; transform: translateY(-2px); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 3px solid #22b8a7; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Transparent, paper-ringed action sitting beside the primary on dark teal grounds (e.g. Call us).",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Call us</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 3.5rem; padding: 0 1.75rem; border-radius: 9999px; background: transparent; color: #fbfefd; font-family: var(--font-hanken), 'Segoe UI', system-ui, sans-serif; font-weight: 600; font-size: 1rem; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(251,254,253,0.4); transition: all 0.2s ease-out; } .ds-btn-secondary:hover { box-shadow: inset 0 0 0 1px rgba(251,254,253,0.8); background: rgba(251,254,253,0.05); } .ds-btn-secondary:focus-visible { outline: 3px solid #22b8a7; outline-offset: 2px; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Standard quote-form text field: paper ground, mist border, brand turquoise focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">First name</span><input class=\"ds-input\" type=\"text\" placeholder=\"Your first name\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; font-family: var(--font-hanken), 'Segoe UI', system-ui, sans-serif; } .ds-field-label { margin-bottom: 0.375rem; font-size: 0.875rem; font-weight: 600; color: #0f4c5c; } .ds-input { height: 3rem; width: 100%; border-radius: 0.75rem; border: 1px solid #aec7cb; background: #fbfefd; padding: 0 1rem; font-size: 0.95rem; color: #0b2f38; transition: border-color 0.2s; } .ds-input::placeholder { color: #566d74; } .ds-input:hover { border-color: #1c7488; } .ds-input:focus-visible { outline: none; box-shadow: 0 0 0 2px #22b8a7; }"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "card-service",
+      "description": "Paper card, hairline ring, flat at rest, deep teal shadow on hover; photo desaturated until hover.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-media\"><span class=\"ds-card-mark\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l2 5 5 .5-3.8 3.3L16.5 17 12 14.3 7.5 17l1.3-5.2L5 8.5 10 8z\"/></svg></span></div><div class=\"ds-card-body\"><h3 class=\"ds-card-title\">Deep Clean</h3><p class=\"ds-card-text\">A top-to-bottom reset for move-ins, spring cleans, and neglected corners.</p></div></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 1.5rem; background: #fbfefd; box-shadow: 0 0 0 1px #dbe4e7; transition: box-shadow 0.3s; } .ds-card:hover { box-shadow: 0 0 0 1px #dbe4e7, 0 30px 60px -34px rgba(15,76,92,0.55); } .ds-card-media { position: relative; height: 150px; background: linear-gradient(135deg, #155e71, #0f4c5c); } .ds-card-mark { position: absolute; left: 1rem; top: 1rem; display: flex; height: 2.75rem; width: 2.75rem; align-items: center; justify-content: center; border-radius: 1rem; background: #fbfefd; color: #0f4c5c; box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 1px 0 rgba(6,38,46,0.18), 0 10px 24px -14px rgba(6,38,46,0.6); } .ds-card-body { padding: 1.25rem; } .ds-card-title { margin: 0; font-family: var(--font-bricolage), 'Segoe UI', system-ui, sans-serif; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: #0f4c5c; } .ds-card-text { margin: 0.5rem 0 0; font-family: var(--font-hanken), 'Segoe UI', system-ui, sans-serif; font-size: 0.92rem; line-height: 1.6; color: #3a5a63; }"
+    },
+    {
+      "name": "Trust Pin",
+      "kind": "chip",
+      "refersTo": "pin-trust",
+      "description": "Enamel-badge trust mark: rounded teal chip with layered inset highlight and cast shadow, turquoise icon.",
+      "html": "<span class=\"ds-pin\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z\"/></svg>Licensed FL LLC</span>",
+      "css": ".ds-pin { display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; background: rgba(15,76,92,0.7); padding: 0.5rem 0.875rem; font-family: var(--font-hanken), 'Segoe UI', system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; color: #e3f6f3; box-shadow: inset 0 0 0 1px rgba(148,221,213,0.2), inset 0 1px 0 rgba(255,255,255,0.55), 0 1px 0 rgba(6,38,46,0.18), 0 10px 24px -14px rgba(6,38,46,0.6); } .ds-pin svg { color: #4fcabb; }"
+    },
+    {
+      "name": "Wipe Reveal Comparator",
+      "kind": "custom",
+      "refersTo": "none",
+      "description": "The signature hero before/after: clean plate under a clipped dull copy, split by the turquoise wipe edge and a round pin handle. Keyboard + pointer operable.",
+      "html": "<div class=\"ds-wipe\" role=\"group\" aria-label=\"Before and after\"><div class=\"ds-wipe-after\"></div><div class=\"ds-wipe-before\" style=\"clip-path: inset(0 42% 0 0);\" aria-hidden=\"true\"><span class=\"ds-wipe-badge ds-wipe-badge-before\">Before</span></div><span class=\"ds-wipe-badge ds-wipe-badge-after\">After</span><div class=\"ds-wipe-handle\" role=\"slider\" tabindex=\"0\" aria-label=\"Drag to reveal the spotless result\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"58\" style=\"left: 58%;\"><span class=\"ds-wipe-edge\"></span><span class=\"ds-wipe-knob\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"m10 7-4 5 4 5M14 7l4 5-4 5\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div></div>",
+      "css": ".ds-wipe { position: relative; aspect-ratio: 4/5; width: 100%; overflow: hidden; user-select: none; border-radius: 2.25rem; box-shadow: inset 0 0 0 2px rgba(148,221,213,0.4), 0 40px 80px -40px rgba(0,0,0,0.8); } .ds-wipe-after { position: absolute; inset: 0; background: linear-gradient(135deg, #e3f6f3, #94ddd5); } .ds-wipe-before { position: absolute; inset: 0; background: linear-gradient(135deg, #4a4628, #2a2c22); } .ds-wipe-badge { position: absolute; top: 0.75rem; border-radius: 9999px; padding: 0.25rem 0.625rem; font-family: var(--font-hanken), 'Segoe UI', system-ui, sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; } .ds-wipe-badge-before { left: 0.75rem; background: rgba(0,0,0,0.55); color: rgba(255,255,255,0.9); } .ds-wipe-badge-after { right: 0.75rem; background: rgba(34,184,167,0.95); color: #06262e; } .ds-wipe-handle { position: absolute; inset-block: 0; z-index: 10; display: flex; width: 2.5rem; transform: translateX(-50%); cursor: ew-resize; align-items: center; justify-content: center; } .ds-wipe-handle:focus-visible { outline: 3px solid #22b8a7; outline-offset: 2px; } .ds-wipe-edge { position: absolute; inset-block: 0; left: 50%; width: 3px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, color-mix(in srgb, #94ddd5 70%, white) 45%, white 50%, color-mix(in srgb, #94ddd5 70%, white) 55%, transparent); } .ds-wipe-knob { display: flex; height: 2.75rem; width: 2.75rem; align-items: center; justify-content: center; border-radius: 9999px; background: #fbfefd; color: #0f4c5c; box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 1px 0 rgba(6,38,46,0.18), 0 10px 24px -14px rgba(6,38,46,0.6); outline: 2px solid #4fcabb; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "From Spot to Spotless",
+    "overview": "Spotlyn is built as a single, literal transformation. The page is not a brochure that describes clean work — it performs the clean. Every surface belongs to one of two registers: the dull, dusty teal \"before\" world and the bright mint/paper \"spotless\" world, separated by a soft squeegee \"wipe edge.\" The hero reveal, the one-time intro, and the on-scroll heading wipes are all the same gesture repeated at different scales, so the brand promise is demonstrated rather than claimed. The system is warm, trustworthy, and meticulous — a licensed local team, not a tech startup. Density is generous: wide section rhythm, roomy cards, and a single honest call to action (the quote form) that the whole page funnels toward. Turquoise is treated as a scarce resource; it marks only what is live or active, which keeps the energy focused and the teal ground calm. Confirmed rejections (brand-locked): no Inter font, no generic purple gradients, no fabricated testimonials or numbers, and no emoji or unicode glyphs standing in for icons.",
+    "keyCharacteristics": [
+      "Two registers — dulled teal \"before,\" pristine mint/paper \"after\" — divided by a luminous wipe edge.",
+      "Turquoise reserved strictly for live/active elements (CTAs, the active wipe line, the \"spot\" shine).",
+      "The wipe/reveal is the signature motion, recurring on the hero, the intro, and every section heading.",
+      "Authored circular/badge geometry echoing the logo; \"enamel pin\" trust marks with layered depth and real cast shadow.",
+      "Bricolage Grotesque display over Hanken Grotesk body; tight tracking, balanced headings."
+    ],
+    "rules": [
+      { "name": "The Reserved Spot Rule", "body": "Turquoise (spot-500/spot-400) marks only what is live, active, or the single next action — CTAs, the active wipe line, the active form state, the spark. It is never a passive background. Its rarity is what makes \"spotless\" read as an event.", "section": "colors" },
+      { "name": "The Two-Register Rule", "body": "Every surface is either the dark teal \"before\" register or the paper/mint \"spotless\" register. Do not blend them into a mid-tone wash; the contrast between them is the brand.", "section": "colors" },
+      { "name": "The One Voice Rule", "body": "Headings are Bricolage, body is Hanken — no third display face, and never a system default stand-in. Headings carry -0.02em tracking and text-wrap: balance.", "section": "typography" },
+      { "name": "The Flat-At-Rest Rule", "body": "Light-register surfaces are flat with hairline rings until a state (hover, scroll, focus) earns a shadow. Only the enamel pins and dark plates carry shadow at rest, because they are meant to read as physical objects.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do reserve turquoise (spot-500/spot-400) for the live/active element — the next action, the active state, the spark. (The Reserved Spot Rule.)",
+      "Do keep every surface in one of the two registers: dark teal \"before\" or paper/mint \"spotless.\" (The Two-Register Rule.)",
+      "Do deliver section headings through the wipe reveal and cards through the soft up rise, so the signature gesture recurs down the page.",
+      "Do keep light-register surfaces flat at rest with mist-200 hairline rings; let shadows appear only on hover/scroll/focus. (The Flat-At-Rest Rule.)",
+      "Do draw icons and decorative marks as authored SVG with a consistent 1.6px round-cap stroke.",
+      "Do respect prefers-reduced-motion on every animation (intro, hero demo, scroll reveals) and label form state with text + aria, never color alone.",
+      "Do round elements by size tier (pills for chips/buttons, 0.75–1rem for inputs, 1.5–2rem for cards, 2.25rem for the hero aperture)."
+    ],
+    "donts": [
+      "Don't use Inter, a system default display face, or any generic purple/violet gradient. (Brand-locked.)",
+      "Don't use emoji or unicode glyphs as icons.",
+      "Don't scatter turquoise as a passive background fill, or let two or more primary turquoise actions compete on one screen.",
+      "Don't fabricate testimonials, ratings, counts, pricing, or credentials; the reviews section stays hidden while empty.",
+      "Don't fall back to the category's symmetric split-hero with an equal-card row; grids are asymmetric and the hero leads with the reveal."
+    ]
+  }
+}

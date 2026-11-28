@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* ─── Spotlyn design tokens (derived from the logo) ──────────────────────────
+   Deep teal ground · bright turquoise "spot" accent · mint/cream plates.
+   The turquoise is reserved for the live/active element — do not scatter it. */
+@theme {
+  /* Teal — the brand ground, "before/unclean" register */
+  --color-teal-950: #06262e;
+  --color-teal-900: #0a3843;
+  --color-teal-800: #0f4c5c; /* brand deep (logo ring) */
+  --color-teal-700: #155e71;
+  --color-teal-600: #1c7488;
+  --color-teal-500: #2a8ca3;
+
+  /* Turquoise — the "spot", the accent, the active state (logo tools) */
+  --color-spot-700: #159a8c;
+  --color-spot-600: #1aa89a;
+  --color-spot-500: #22b8a7; /* brand accent */
+  --color-spot-400: #4fcabb;
+  --color-spot-300: #94ddd5; /* logo light turquoise */
+  --color-spot-200: #c2ece7;
+  --color-spot-100: #e3f6f3;
+
+  /* Mint / cream — the "after/spotless" plates */
+  --color-mint-50: #f2fbfa; /* logo center */
+  --color-paper: #fbfefd;
+
+  /* Cool grays (logo neutrals) */
+  --color-mist-300: #aec7cb;
+  --color-mist-200: #dbe4e7;
+
+  /* Ink */
+  --color-ink: #0b2f38;
+  --color-ink-soft: #3a5a63;
+  --color-placeholder: #566d74; /* AA-compliant placeholder on paper (~5.3:1) */
+
+  /* Fonts (bound to next/font variables in layout.tsx) */
+  --font-display: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-hanken), "Segoe UI", system-ui, sans-serif;
+
+  /* Micro label step — the uppercase tracked wordmark subtitle */
+  --text-micro: 0.62rem;
+
+  /* Shared easing for the wipe/reveal motion */
+  --ease-wipe: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  :root {
+    --header-h: 4.25rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden; /* guard against sub-pixel/compositing horizontal overflow */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible, on-brand focus for keyboard users everywhere. */
+  :focus-visible {
+    outline: 3px solid var(--color-spot-500);
+    outline-offset: 2px;
+  }
+
+  /* Remove number input spinners (ZIP / sq ft / rooms read cleaner). */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  ::selection {
+    background-color: var(--color-spot-300);
+    color: var(--color-teal-950);
+  }
+}
+
+@layer components {
+  /* The section rhythm: more space above a heading than below it. */
+  .section-pad {
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
+  }
+
+  /* The signature "wipe edge": a soft squeegee/foam highlight line. */
+  .wipe-edge {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-spot-300) 70%, white) 45%,
+      white 50%,
+      color-mix(in srgb, var(--color-spot-300) 70%, white) 55%,
+      transparent
+    );
+  }
+
+  /* "Enamel pin" — the trust mark chip with layered depth + cast shadow. */
+  .pin {
+    position: relative;
+    isolation: isolate;
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 55%, transparent),
+      0 1px 0 color-mix(in srgb, var(--color-teal-950) 18%, transparent),
+      0 10px 24px -14px color-mix(in srgb, var(--color-teal-950) 60%, transparent);
+  }
+}
+
+/* The traveling "spot" shine, used on section headers + the seal. */
+@keyframes spot-sheen {
+  0% {
+    background-position: -150% 0;
+  }
+  100% {
+    background-position: 250% 0;
+  }
+}

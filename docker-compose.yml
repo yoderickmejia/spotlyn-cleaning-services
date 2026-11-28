@@ -1,0 +1,26 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # NEXT_PUBLIC_* are inlined at build time; compose reads these from .env.
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
+        NEXT_PUBLIC_PHONE: ${NEXT_PUBLIC_PHONE:-}
+        NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
+        NEXT_PUBLIC_CITY: ${NEXT_PUBLIC_CITY:-}
+        NEXT_PUBLIC_STATE: ${NEXT_PUBLIC_STATE:-FL}
+        NEXT_PUBLIC_BUSINESS_HOURS: ${NEXT_PUBLIC_BUSINESS_HOURS:-}
+        NEXT_PUBLIC_SERVICE_AREAS: ${NEXT_PUBLIC_SERVICE_AREAS:-}
+        NEXT_PUBLIC_MAP_QUERY: ${NEXT_PUBLIC_MAP_QUERY:-}
+        NEXT_PUBLIC_FACEBOOK_URL: ${NEXT_PUBLIC_FACEBOOK_URL:-}
+        NEXT_PUBLIC_INSTAGRAM_URL: ${NEXT_PUBLIC_INSTAGRAM_URL:-}
+    image: spotlyn-cleaning-services
+    container_name: spotlyn-web
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped

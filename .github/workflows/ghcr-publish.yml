@@ -1,0 +1,76 @@
+name: Publish image to GHCR
+
+# Builds the Next.js app and pushes the Docker image to GitHub Container
+# Registry (ghcr.io) on every push to main (and on version tags).
+# Auth uses the built-in GITHUB_TOKEN — no secrets to configure.
+#
+# Image: ghcr.io/<owner>/spotlyn-cleaning-services
+#
+# NEXT_PUBLIC_* values are inlined at BUILD time, so they are baked here.
+# Override any of them with repository Variables (Settings → Secrets and
+# variables → Actions → Variables); the defaults below match production.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+concurrency:
+  group: ghcr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata (tags, labels)
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/spotlyn-cleaning-services
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,format=short
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL || 'https://spotlyncleaning.com' }}
+            NEXT_PUBLIC_PHONE=${{ vars.NEXT_PUBLIC_PHONE || '849-459-9706' }}
+            NEXT_PUBLIC_CONTACT_EMAIL=${{ vars.NEXT_PUBLIC_CONTACT_EMAIL || 'info@spotlyncleaning.com' }}
+            NEXT_PUBLIC_CITY=${{ vars.NEXT_PUBLIC_CITY || 'Kissimmee' }}
+            NEXT_PUBLIC_STATE=${{ vars.NEXT_PUBLIC_STATE || 'FL' }}
+            NEXT_PUBLIC_BUSINESS_HOURS=${{ vars.NEXT_PUBLIC_BUSINESS_HOURS || 'Mon–Fri 8:00 AM – 6:00 PM · Sat 9:00 AM – 3:00 PM' }}
+            NEXT_PUBLIC_SERVICE_AREAS=${{ vars.NEXT_PUBLIC_SERVICE_AREAS || 'Kissimmee, St. Cloud, Celebration, Harmony, Poinciana, ChampionsGate, Reunion, Four Corners, Davenport, Haines City, Orlando, Lake Buena Vista, Hunters Creek, Lake Nona, Dr. Phillips' }}
+            NEXT_PUBLIC_MAP_QUERY=${{ vars.NEXT_PUBLIC_MAP_QUERY || '316 Poinciana Cir, Kissimmee, FL 34744' }}
+            NEXT_PUBLIC_FACEBOOK_URL=${{ vars.NEXT_PUBLIC_FACEBOOK_URL }}
+            NEXT_PUBLIC_INSTAGRAM_URL=${{ vars.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/spotlyncleaningservices/' }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
