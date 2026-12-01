@@ -3,11 +3,11 @@
 #   docker compose -f docker-compose.prod.yml up -d
 #
 # Required files in the same directory: Caddyfile, .env
-# Set WEB_IMAGE in .env (e.g. ghcr.io/<owner>/spotlyn-cleaning-services:latest).
+# WEB_IMAGE in .env overrides the default below (e.g. to pin a specific tag).
 
 services:
   web:
-    image: ${WEB_IMAGE:-ghcr.io/OWNER/spotlyn-cleaning-services:latest}
+    image: ${WEB_IMAGE:-ghcr.io/yoderickmejia/spotlyn-cleaning-services:latest}
     container_name: spotlyn-web
     # expose (not ports): reachable only inside the Docker network, never from the internet.
     expose:

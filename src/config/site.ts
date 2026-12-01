@@ -28,6 +28,28 @@ const city = env("NEXT_PUBLIC_CITY", TODO("set NEXT_PUBLIC_CITY"));
 const state = env("NEXT_PUBLIC_STATE", "FL");
 const businessHours = env("NEXT_PUBLIC_BUSINESS_HOURS", TODO("set NEXT_PUBLIC_BUSINESS_HOURS"));
 
+// Default service areas, used when NEXT_PUBLIC_SERVICE_AREAS is unset. Kept in
+// sync with the build-arg defaults in the CI workflow and docker-compose so the
+// city dropdown is never empty — NEXT_PUBLIC_* values are inlined at build time,
+// and a missing one would otherwise silently blank out the list.
+const DEFAULT_SERVICE_AREAS = [
+  "Kissimmee",
+  "St. Cloud",
+  "Celebration",
+  "Harmony",
+  "Poinciana",
+  "ChampionsGate",
+  "Reunion",
+  "Four Corners",
+  "Davenport",
+  "Haines City",
+  "Orlando",
+  "Lake Buena Vista",
+  "Hunters Creek",
+  "Lake Nona",
+  "Dr. Phillips",
+];
+
 const serviceAreasRaw = env("NEXT_PUBLIC_SERVICE_AREAS", "");
 const serviceAreas =
   serviceAreasRaw.length > 0
@@ -35,7 +57,7 @@ const serviceAreas =
         .split(",")
         .map((area) => area.trim())
         .filter(Boolean)
-    : [TODO("set NEXT_PUBLIC_SERVICE_AREAS (comma-separated)")];
+    : DEFAULT_SERVICE_AREAS;
 
 const siteUrl = env("NEXT_PUBLIC_SITE_URL", "https://spotlyncleaning.com");
 const mapQuery = env("NEXT_PUBLIC_MAP_QUERY", "");
